@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Page - Tajweed Viewer</title>
+    <meta name="description" content="Premium Quran Tajweed Viewer">
+    <link rel="stylesheet" href="style.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+                        fill="url(#grad1)" />
+                    <path d="M11 7H13V15H11V7ZM11 17H13V19H11V17Z" fill="url(#grad1)" />
+                    <defs>
+                        <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#10B981" />
+                            <stop offset="1" stop-color="#059669" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 class="hide-mobile">Quran Page <span class="subtitle">Tajweed</span></h1>
+            </div>
+
+            <div class="header-controls">
+                <div class="playback-controls">
+                    <div class="input-group">
+                        <label for="page-input" id="input-label">Page</label>
+                        <input type="number" id="page-input" value="1" min="1" max="604">
+                        <span class="separator">/</span>
+                        <span id="total-count">604</span>
+                    </div>
+
+                    <div class="slider-container">
+                        <input type="range" id="page-slider" min="1" max="604" value="1">
+                    </div>
+                </div>
+
+                <div class="settings-trigger">
+                    <button id="settings-btn" class="icon-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="mushaf">Mushaf</button>
+                    <button class="tab-btn" data-tab="tadabbur">Tadabbur</button>
+                </div>
+
+                <!-- Mushaf Tab -->
+                <div id="mushaf" class="tab-content active">
+                    <section id="page-section" class="viewer-section">
+                        <div class="image-container glass-panel">
+                            <div id="loading" class="loading-spinner hidden">
+                                <div class="spinner"></div>
+                                <p>Loading...</p>
+                            </div>
+                            <div id="error-message" class="error-state hidden">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <p>Image not found</p>
+                                <button id="retry-btn" class="secondary-btn">Retry</button>
+                            </div>
+                            <img id="quran-image" src="" alt="Quran Page" class="quran-img">
+
+                            <!-- Navigation Overlays -->
+                            <button class="nav-arrow left" id="prev-btn" aria-label="Previous">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button class="nav-arrow right" id="next-btn" aria-label="Next">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="tadabbur" class="tab-content">
+                    <div class="tadabbur-container glass-panel" style="padding: 0; overflow: hidden; height: 100%;">
+                        <iframe id="tadabbur-frame" src="" style="width: 100%; height: 80vh; border: none;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="simple-footer">
+            <p>All Right Reserved, 2026</p>
+        </footer>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button id="close-modal" class="text-btn">Close</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label for="url-template">Image URL Template</label>
+                        <p class="helper-text">Use {id} for number. e.g., https://.../{id}.png</p>
+                        <input type="text" id="url-template"
+                            value="https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/ayat/tajweed/{id}.png">
+                    </div>
+                    <div class="setting-item">
+                        <label for="padding-select">Number Padding</label>
+                        <select id="padding-select">
+                            <option value="0" selected>None (1.png)</option>
+                            <option value="3">3 Digits (001.png)</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings" class="primary-btn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
